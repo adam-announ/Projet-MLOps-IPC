@@ -7,3 +7,7 @@ __pycache__/
 mlruns/
 mlartifacts/
 mlflow.db*
+models/*.pkl
+models/model_info.json
+reports/test_*.csv
+reports/*.png

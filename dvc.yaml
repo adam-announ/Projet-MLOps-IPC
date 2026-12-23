@@ -14,3 +14,27 @@ stages:
       - data/processed/ipc_clean.csv
     outs:
       - data/processed/ipc_features.csv
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/processed/ipc_features.csv
+    params:
+      - training
+      - random_forest
+    outs:
+      - reports/validation_results.csv
+
+  advanced:
+    cmd: python src/advanced.py
+    deps:
+      - src/advanced.py
+      - data/processed/ipc_features.csv
+      - reports/validation_results.csv
+    params:
+      - training
+      - arima
+      - automl
+    outs:
+      - reports/validation_all.csv

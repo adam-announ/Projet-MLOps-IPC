@@ -13,3 +13,6 @@ arima:
 automl:
   time_budget: 15
   inner_cv_splits: 3
+
+quality:
+  max_mae: 1.0

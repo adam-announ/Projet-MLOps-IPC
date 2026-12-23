@@ -32,3 +32,62 @@ stages:
       hash: md5
       md5: 382605bd98dd1bf9f80d94b0212abd95
       size: 8754
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/ipc_features.csv
+      hash: md5
+      md5: 382605bd98dd1bf9f80d94b0212abd95
+      size: 8754
+    - path: src/train.py
+      hash: md5
+      md5: 1cfade6dcf1ab9e257f5728b480ed1e2
+      size: 2783
+    params:
+      params.yaml:
+        random_forest:
+          n_estimators: 200
+          max_depth: 5
+        training:
+          train_ratio: 0.8
+          cv_splits: 4
+          random_state: 42
+    outs:
+    - path: reports/validation_results.csv
+      hash: md5
+      md5: 6b56559cb0053c59a0f3bfecef683e1e
+      size: 227
+  advanced:
+    cmd: python src/advanced.py
+    deps:
+    - path: data/processed/ipc_features.csv
+      hash: md5
+      md5: 382605bd98dd1bf9f80d94b0212abd95
+      size: 8754
+    - path: reports/validation_results.csv
+      hash: md5
+      md5: 6b56559cb0053c59a0f3bfecef683e1e
+      size: 227
+    - path: src/advanced.py
+      hash: md5
+      md5: 8fa8e3c544767d4f7a19bc27d77f91d4
+      size: 3349
+    params:
+      params.yaml:
+        arima:
+          order:
+          - 1
+          - 1
+          - 0
+        automl:
+          time_budget: 15
+          inner_cv_splits: 3
+        training:
+          train_ratio: 0.8
+          cv_splits: 4
+          random_state: 42
+    outs:
+    - path: reports/validation_all.csv
+      hash: md5
+      md5: 94ba6ee06c87ffe1796e6d8aa0cce4a8
+      size: 353
