@@ -1,0 +1,16 @@
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+      - src/preprocess.py
+      - data/raw/i_i4166_data.xlsx
+    outs:
+      - data/processed/ipc_clean.csv
+
+  features:
+    cmd: python src/features.py
+    deps:
+      - src/features.py
+      - data/processed/ipc_clean.csv
+    outs:
+      - data/processed/ipc_features.csv
